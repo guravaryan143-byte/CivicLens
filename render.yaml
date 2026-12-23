@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: civiclens-api
+    runtime: python
+    plan: starter
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app_factory --factory --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/meta
+    disk:
+      name: civiclens-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: AI_MODE
+        value: mock
+      - key: DATABASE_URL
+        value: sqlite:////var/data/civiclens.db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: CORS_ORIGINS
+        value: https://guravaryan143-byte.github.io
