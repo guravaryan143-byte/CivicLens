@@ -35,6 +35,7 @@ export function Login() {
 
   const submit = async (e) => {
     e.preventDefault()
+    if (busy) return
     setBusy(true); setError(null)
     try {
       const user = await signIn(email, password)
@@ -43,7 +44,7 @@ export function Login() {
   }
   return (
     <Shell title={t('auth.login.title')} footer={<>{t('auth.no_account')} <Link className="font-semibold text-enamel underline" to="/register">{t('nav.signup')}</Link></>}>
-      <form onSubmit={submit} className="space-y-4" noValidate>
+      <form onSubmit={submit} className="space-y-4" noValidate aria-busy={busy}>
         {error && <Banner tone="error">{error.message}</Banner>}
         <Field label={t('auth.email')} htmlFor="email"><input id="email" type="email" autoComplete="username" required className={inputCls} value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
         <Field label={t('auth.password')} htmlFor="password"><input id="password" type="password" autoComplete="current-password" required className={inputCls} value={password} onChange={(e) => setPassword(e.target.value)} /></Field>

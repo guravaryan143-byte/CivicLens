@@ -42,8 +42,14 @@ jobs:
             exit 1
           fi
           case "$VITE_API_BASE_URL" in
-            http://*|https://*/*/api) ;;
+            https://*/api) ;;
             *) echo "::error::VITE_API_BASE_URL must be an HTTPS URL ending in /api."; exit 1 ;;
+          esac
+          case "$VITE_API_BASE_URL" in
+            https://guravaryan143-byte.github.io/*)
+              echo "::error::VITE_API_BASE_URL must point to the backend, not GitHub Pages."
+              exit 1
+              ;;
           esac
           npm run build
       - name: Configure SPA fallback

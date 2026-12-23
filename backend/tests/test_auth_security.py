@@ -17,6 +17,15 @@ def test_register_login_me(client):
     assert me.json()["preferred_language"] == "mr"
     login = client.post("/api/auth/login", json={"email": "a@example.com", "password": PASSWORD})
     assert login.status_code == 200 and "access_token" in login.json()
+    assert login.json()["token_type"] == "bearer"
+
+
+def test_login_only_accepts_post_and_invalid_credentials_are_unauthorized(client):
+    wrong_method = client.get("/api/auth/login")
+    assert wrong_method.status_code == 405
+    invalid = client.post("/api/auth/login", json={"email": "missing@example.com", "password": "Wrong-pass1"})
+    assert invalid.status_code == 401
+    assert invalid.json()["error"]["code"] == "invalid_credentials"
 
 
 def test_register_validation(client):
@@ -88,6 +97,17 @@ def test_cors_only_allows_configured_origins(client):
     bad = client.options("/api/meta", headers={"Origin": "https://evil.example", "Access-Control-Request-Method": "GET"})
     assert ok.headers.get("access-control-allow-origin") == "http://localhost:5173"
     assert "access-control-allow-origin" not in bad.headers
+
+
+def test_pages_origin_can_preflight_login(client):
+    response = client.options("/api/auth/login", headers={
+        "Origin": "https://guravaryan143-byte.github.io",
+        "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": "content-type",
+    })
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "https://guravaryan143-byte.github.io"
+    assert "POST" in response.headers["access-control-allow-methods"]
 
 
 def test_live_mode_without_key_refuses_to_start(tmp_path):

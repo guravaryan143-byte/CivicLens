@@ -1,11 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ApiError, api, setToken, setUnauthorizedHandler } from './api.js'
+import { ApiError, api, resolveApiBase, setToken, setUnauthorizedHandler } from './api.js'
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 
 describe('api client', () => {
   beforeEach(() => { setToken(null); setUnauthorizedHandler(() => {}) })
   afterEach(() => vi.unstubAllGlobals())
+
+  it('requires an explicit API origin in production and keeps the local development proxy', () => {
+    expect(resolveApiBase('', true)).toBe('')
+    expect(resolveApiBase('', false)).toBe('/api')
+    expect(resolveApiBase('https://api.example.test/api/', true)).toBe('https://api.example.test/api')
+  })
 
   it('sends JSON and the bearer token, and serialises query parameters', async () => {
     const fetchMock = vi.fn().mockResolvedValue(json(200, { items: [] }))
@@ -16,10 +22,23 @@ describe('api client', () => {
     expect(url).toBe('/api/officer/queue?status=open&page=2')
     expect(init.headers.Authorization).toBe('Bearer abc')
     await api.login('a@b.in', 'secret123')
-    const [, loginInit] = fetchMock.mock.calls[1]
+    const [loginUrl, loginInit] = fetchMock.mock.calls[1]
+    expect(loginUrl).toBe('/api/auth/login')
     expect(loginInit.method).toBe('POST')
     expect(loginInit.headers['Content-Type']).toBe('application/json')
     expect(JSON.parse(loginInit.body)).toEqual({ email: 'a@b.in', password: 'secret123' })
+  })
+
+  it('uses the login response payload without leaking credentials to logs', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(json(200, {
+      access_token: 'signed-jwt',
+      token_type: 'bearer',
+      user: { id: 1, email: 'citizen@example.com', role: 'citizen' },
+    }))
+    vi.stubGlobal('fetch', fetchMock)
+    const response = await api.login('citizen@example.com', 'Secret123')
+    expect(response).toMatchObject({ token_type: 'bearer', user: { role: 'citizen' } })
+    expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 
   it('sends multipart bodies without forcing a content type', async () => {

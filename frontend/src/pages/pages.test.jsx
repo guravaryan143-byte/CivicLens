@@ -50,6 +50,7 @@ import ReportPage from './Report.jsx'
 import ReportDetail from './ReportDetail.jsx'
 import Queue from './officer/Queue.jsx'
 import Insights from './officer/Insights.jsx'
+import { Login } from './Auth.jsx'
 import { ApiError } from '../lib/api.js'
 
 const citizen = { user: { id: 7, role: 'citizen', full_name: 'Demo Citizen' }, isCitizen: true, isOfficer: false, signOut: vi.fn() }
@@ -100,6 +101,47 @@ describe('Layout', () => {
     await userEvent.click(screen.getByRole('button', { name: 'मरा' }))
     expect(screen.getByRole('link', { name: 'समस्या नोंदवा' })).toBeInTheDocument()
     expect(localStorage.getItem('civiclens.lang')).toBe('mr')
+  })
+
+  describe('Login flow', () => {
+    it('submits once, reports failures, and navigates after successful sign-in', async () => {
+      let finishSignIn
+      const signIn = vi.fn(() => new Promise((resolve) => { finishSignIn = resolve }))
+      h.auth.current = { ...citizen, signIn }
+      renderAt('/login', <>
+        <Route path="/login" element={<Login />} />
+        <Route path="/report" element={<p>signed-in destination</p>} />
+      </>)
+
+      const user = userEvent.setup()
+      await user.type(screen.getByLabelText('Email'), 'citizen@example.com')
+      await user.type(screen.getByLabelText('Password'), 'Secret123')
+      const submit = screen.getByRole('button', { name: 'Sign in' })
+      await user.click(submit)
+      expect(submit).toBeDisabled()
+      await user.click(submit)
+      expect(signIn).toHaveBeenCalledTimes(1)
+      expect(signIn).toHaveBeenCalledWith('citizen@example.com', 'Secret123')
+
+      finishSignIn({ role: 'citizen' })
+      expect(await screen.findByText('signed-in destination')).toBeInTheDocument()
+    })
+
+    it('shows the backend authentication error without logging credentials', async () => {
+      const signIn = vi.fn().mockRejectedValue(new Error('Email or password is incorrect.'))
+      h.auth.current = { ...citizen, signIn }
+      const log = vi.spyOn(console, 'error')
+      renderAt('/login', <Route path="/login" element={<Login />} />)
+
+      const user = userEvent.setup()
+      await user.type(screen.getByLabelText('Email'), 'citizen@example.com')
+      await user.type(screen.getByLabelText('Password'), 'WrongPass123')
+      await user.click(screen.getByRole('button', { name: 'Sign in' }))
+
+      expect(await screen.findByRole('alert')).toHaveTextContent('Email or password is incorrect.')
+      expect(log).not.toHaveBeenCalled()
+      log.mockRestore()
+    })
   })
 })
 

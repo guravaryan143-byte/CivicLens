@@ -1,5 +1,7 @@
 // Thin fetch wrapper. The browser only ever talks to our own backend — never to Gemini.
-const BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '')
+const configuredBase = import.meta.env.VITE_API_BASE_URL
+export const resolveApiBase = (base, isProduction) => (base || (isProduction ? '' : '/api')).replace(/\/+$/, '')
+const BASE = resolveApiBase(configuredBase, import.meta.env.PROD)
 const TOKEN_KEY = 'civiclens.token'
 
 // sessionStorage: the token disappears when the tab closes (a deliberate trade-off against persistent storage).
@@ -31,6 +33,13 @@ const qs = (params = {}) => {
 }
 
 async function request(path, { method = 'GET', json, form, query, signal } = {}) {
+  if (!BASE) {
+    throw new ApiError(
+      0,
+      'api_not_configured',
+      'The CivicLens API URL is not configured for this deployment.',
+    )
+  }
   const headers = {}
   if (token) headers.Authorization = `Bearer ${token}`
   let body
@@ -80,6 +89,13 @@ export const api = {
 
 // Photos are public for non-rejected reports; fetching with the token also covers the reporter's own rejected ones.
 export async function fetchImageBlobUrl(publicId) {
+  if (!BASE) {
+    throw new ApiError(
+      0,
+      'api_not_configured',
+      'The CivicLens API URL is not configured for this deployment.',
+    )
+  }
   const res = await fetch(`${BASE}/reports/${publicId}/image`, { headers: token ? { Authorization: `Bearer ${token}` } : {} })
   if (!res.ok) throw new ApiError(res.status, 'no_image', 'No photo')
   return URL.createObjectURL(await res.blob())
