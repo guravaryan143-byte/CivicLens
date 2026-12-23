@@ -8,6 +8,8 @@ This repository is not a turnkey hosted deployment. Before a public deployment, 
 - Serve `frontend/dist` from a static host or web server.
 - Configure reverse proxy routing for `/api`.
 - Set `VITE_API_BASE_URL` only when a direct API origin is intentionally used.
+- GitHub Pages deployment is automated by `.github/workflows/pages.yml`; its project-site base path is `/CivicLens/`.
+- The Pages site hosts only the frontend. Set the Actions variable `VITE_API_BASE_URL` to a publicly reachable backend API URL before building if using a separately hosted backend.
 
 ## Backend
 

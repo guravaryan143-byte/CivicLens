@@ -15,7 +15,7 @@ import { MetaProvider } from './lib/meta.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <I18nProvider>
         <MetaProvider>
           <AuthProvider>
