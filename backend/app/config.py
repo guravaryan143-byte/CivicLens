@@ -24,7 +24,11 @@ class Settings(BaseSettings):
     database_url: str = f"sqlite:///{(BACKEND_DIR / 'civiclens.db').as_posix()}"
     upload_dir: Path = BACKEND_DIR / "uploads"
     max_upload_mb: int = 8
-    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    cors_origins: str = (
+        "http://localhost:5173,"
+        "http://127.0.0.1:5173,"
+        "https://guravaryan143-byte.github.io"
+    )
 
     ai_mode: Literal["live", "mock"] = "live"
     gemini_api_key: SecretStr = SecretStr("")

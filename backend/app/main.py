@@ -7,7 +7,9 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from sqlalchemy import select
+from sqlalchemy.exc import SQLAlchemyError
 
 from . import __version__
 from .ai.base import AIProvider
@@ -66,8 +68,47 @@ def create_app(settings: Settings | None = None, provider: AIProvider | None = N
         task.cancel()
         engine.dispose()
 
-    app = FastAPI(title="CivicLens API", version=__version__, lifespan=lifespan,
-                  docs_url="/docs", redoc_url=None)
+    app = FastAPI(
+        title="CivicLens API",
+        description="Public, citizen, and officer APIs for CivicLens civic-issue reporting.",
+        version=__version__,
+        lifespan=lifespan,
+        docs_url="/docs",
+        redoc_url="/redoc",
+        openapi_url="/openapi.json",
+        openapi_tags=[
+            {"name": "meta", "description": "Application metadata and health checks."},
+            {"name": "auth", "description": "Registration, sign-in, profile, and JWT operations."},
+            {"name": "reports", "description": "Report creation, retrieval, images, and support."},
+            {"name": "officer", "description": "Officer queue and report-management operations."},
+        ],
+        contact={"name": "CivicLens", "url": "https://guravaryan143-byte.github.io/CivicLens/"},
+    )
+    app.swagger_ui_parameters = {
+        "persistAuthorization": True,
+        "displayRequestDuration": True,
+    }
+    app.openapi_schema = None
+    original_openapi = app.openapi
+
+    def custom_openapi():
+        schema = original_openapi()
+        schema.setdefault("components", {}).setdefault("securitySchemes", {})["BearerAuth"] = {
+            "type": "http",
+            "scheme": "bearer",
+            "bearerFormat": "JWT",
+            "description": "Use a JWT access token from /api/auth/login or /api/auth/register.",
+        }
+        return schema
+
+    app.openapi = custom_openapi
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origin_list,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["Authorization", "Content-Type"],
+    )
     app.state.settings = settings
     app.state.ai = ai
     app.state.engine = engine
@@ -80,9 +121,6 @@ def create_app(settings: Settings | None = None, provider: AIProvider | None = N
         "briefs": SlidingWindowLimiter(settings.ai_briefs_per_hour, 3600, "brief requests"),
     }
 
-    app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origin_list, allow_credentials=False,
-                       allow_methods=["GET", "POST", "PATCH", "DELETE"], allow_headers=["Authorization", "Content-Type"])
-
     @app.middleware("http")
     async def security_headers(request: Request, call_next):
         response = await call_next(request)
@@ -94,6 +132,29 @@ def create_app(settings: Settings | None = None, provider: AIProvider | None = N
         return response
 
     install_error_handlers(app)
+
+    @app.get("/health", tags=["meta"])
+    def health(request: Request):
+        try:
+            with session_factory() as db:
+                db.execute(select(1))
+            return {"status": "ok", "version": __version__, "database": "connected"}
+        except SQLAlchemyError:
+            return JSONResponse(status_code=503, content={
+                "status": "degraded", "version": __version__, "database": "disconnected"
+            })
+
+    @app.get("/health/db", tags=["meta"])
+    def health_db():
+        try:
+            with session_factory() as db:
+                db.execute(select(1))
+            return {"status": "ok", "database": "connected"}
+        except SQLAlchemyError:
+            return JSONResponse(status_code=503, content={
+                "status": "degraded", "database": "disconnected"
+            })
+
     for r in (meta.router, auth.router, reports.router, officer.router):
         app.include_router(r, prefix="/api")
     return app

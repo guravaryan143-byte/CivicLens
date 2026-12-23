@@ -16,6 +16,9 @@ Common codes: `validation_error` 422 · `unauthorized` 401 · `forbidden` 403 ·
 | Method & path | Auth | Description |
 |---|---|---|
 | `GET /api/health` | – | Liveness probe |
+| `GET /health` | – | Application liveness and database connectivity probe |
+| `GET /api/health/db` | – | Database readiness check |
+| `GET /health/db` | – | Database readiness check |
 | `GET /api/meta` | – | Enums, departments, limits, AI mode/model/readiness, demo-data flag |
 | `GET /api/stats/public` | – | Open / resolved / total counts and category split (demo records flagged) |
 | `GET /api/reports/public` | – | Map + feed list. Filters: `category`, `status`, `min_severity`, `q`, `limit` (≤ 500) |

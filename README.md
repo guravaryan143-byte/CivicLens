@@ -220,6 +220,18 @@ A production deployment should use HTTPS, a persistent database, a stable secret
 - [Local Development](docs/DEVELOPMENT.md)
 - [Deployment](docs/DEPLOYMENT.md)
 
+## API documentation and deployment configuration
+
+- Swagger UI: `/docs`
+- ReDoc: `/redoc`
+- OpenAPI 3: `/openapi.json`
+- Application health: `/health`
+- Database readiness: `/health/db`
+
+The GitHub Pages workflow requires the repository Actions variable `VITE_API_BASE_URL`.
+Set it to the hosted backend URL including `/api`, for example
+`https://<backend-host>/api`. It must not contain a localhost URL or backend secret.
+
 ## Security
 
 - Never commit `.env`, databases or uploaded files.

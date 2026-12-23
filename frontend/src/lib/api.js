@@ -1,5 +1,5 @@
 // Thin fetch wrapper. The browser only ever talks to our own backend — never to Gemini.
-const BASE = import.meta.env.VITE_API_BASE_URL || '/api'
+const BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '')
 const TOKEN_KEY = 'civiclens.token'
 
 // sessionStorage: the token disappears when the tab closes (a deliberate trade-off against persistent storage).

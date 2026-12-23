@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, Request
+from fastapi.responses import JSONResponse
 from sqlalchemy import func, select
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from .. import __version__
@@ -11,12 +13,33 @@ from ..enums import (CATEGORY_DEPARTMENT, CATEGORY_LABELS, DEPARTMENTS, Category
 from ..models import Report
 from ..services import analytics
 
-router = APIRouter()
+router = APIRouter(tags=["meta"])
 
 
 @router.get("/health")
-def health():
-    return {"status": "ok", "version": __version__}
+def health(request: Request):
+    try:
+        with request.app.state.session_factory() as db:
+            db.execute(select(1))
+        return {"status": "ok", "version": __version__, "database": "connected"}
+    except SQLAlchemyError:
+        return JSONResponse(
+            status_code=503,
+            content={"status": "degraded", "version": __version__, "database": "disconnected"},
+        )
+
+
+@router.get("/health/db", include_in_schema=True)
+def health_db(request: Request):
+    try:
+        with request.app.state.session_factory() as db:
+            db.execute(select(1))
+        return {"status": "ok", "database": "connected"}
+    except SQLAlchemyError:
+        return JSONResponse(
+            status_code=503,
+            content={"status": "degraded", "database": "disconnected"},
+        )
 
 
 @router.get("/meta")

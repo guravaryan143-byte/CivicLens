@@ -69,3 +69,23 @@ def test_every_endpoint_is_documented_in_api_md(app):
             if path not in text:
                 missing.append(f"{method.upper()} {path}")
     assert not missing, f"Undocumented endpoints in docs/API.md: {missing}"
+
+
+def test_root_and_api_health_and_database_readiness(app, client):
+    assert client.get("/health").status_code == 200
+    assert client.get("/health").json()["database"] == "connected"
+    assert client.get("/api/health").status_code == 200
+    assert client.get("/health/db").status_code == 200
+    assert client.get("/api/health/db").json() == {"status": "ok", "database": "connected"}
+
+
+def test_documentation_routes_and_openapi_security_scheme(client):
+    assert client.get("/docs").status_code == 200
+    assert client.get("/redoc").status_code == 200
+    openapi = client.get("/openapi.json")
+    assert openapi.status_code == 200
+    schema = openapi.json()
+    assert schema["openapi"].startswith("3.")
+    assert "/health" in schema["paths"]
+    assert "/api/reports/public" in schema["paths"]
+    assert schema["components"]["securitySchemes"]["BearerAuth"]["scheme"] == "bearer"
