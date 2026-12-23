@@ -1,0 +1,38 @@
+{
+  "name": "civiclens-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:contract": "cross-env CIVICLENS_CONTRACT=1 VITE_API_BASE_URL=http://127.0.0.1:8000/api vitest run src/test/contract.test.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/public-sans": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "@fontsource/noto-sans-devanagari": "^5.3.2",
+    "@fontsource/noto-serif-devanagari": "^5.3.1",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-leaflet": "^5.0.0",
+    "react-router-dom": "^7.18.8",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@vitejs/plugin-react": "^6.3.1",
+    "cross-env": "^10.1.0",
+    "jsdom": "^31.3.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

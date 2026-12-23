@@ -1,0 +1,229 @@
+{
+ "items": [
+  {
+   "public_id": "CL-2026-00022",
+   "category": "water_leakage",
+   "category_source": "demo_seed",
+   "severity": 5,
+   "severity_source": "demo_seed",
+   "status": "assigned",
+   "priority_level": "critical",
+   "supporters": 2,
+   "lat": 19.06902652572103,
+   "lng": 72.88455022862212,
+   "address_text": "Lakeview Colony",
+   "location_tags": [
+    "school"
+   ],
+   "summary": "Burst pipeline, a puddle spreads across the lane.",
+   "has_image": false,
+   "is_demo": true,
+   "created_at": "2026-11-27T10:57:00.060650+00:00",
+   "updated_at": "2026-12-22T02:06:45.164607+00:00",
+   "resolved_at": null,
+   "sla_due_at": "2026-11-28T10:57:00.060650+00:00",
+   "sla_breached": true,
+   "department": "water",
+   "ai": {
+    "provenance": "demo_seed",
+    "model_name": "demo-seed",
+    "category_confidence": null
+   },
+   "my_role": null,
+   "priority_score": 83.78,
+   "priority_override": null,
+   "assigned_to": {
+    "id": 5,
+    "name": "Vikram Joshi"
+   },
+   "reporter_name": "Meera Iyer"
+  },
+  {
+   "public_id": "CL-2026-00004",
+   "category": "waterlogging",
+   "category_source": "demo_seed",
+   "severity": 3,
+   "severity_source": "demo_seed",
+   "status": "in_progress",
+   "priority_level": "critical",
+   "supporters": 4,
+   "lat": 19.07677266547322,
+   "lng": 72.87781385926426,
+   "address_text": "Market Road Junction",
+   "location_tags": [
+    "school"
+   ],
+   "summary": "Water stands on the road after light rain and blocks the pedestrian crossing.",
+   "has_image": false,
+   "is_demo": true,
+   "created_at": "2026-11-29T13:22:39.811744+00:00",
+   "updated_at": "2026-12-22T02:06:45.164599+00:00",
+   "resolved_at": null,
+   "sla_due_at": "2026-12-04T13:22:39.811744+00:00",
+   "sla_breached": true,
+   "department": "drainage",
+   "ai": {
+    "provenance": "demo_seed",
+    "model_name": "demo-seed",
+    "category_confidence": null
+   },
+   "my_role": null,
+   "priority_score": 69.56,
+   "priority_override": null,
+   "assigned_to": {
+    "id": 4,
+    "name": "Priya Nair"
+   },
+   "reporter_name": "Meera Iyer"
+  },
+  {
+   "public_id": "CL-2026-00045",
+   "category": "sewage_overflow",
+   "category_source": "demo_seed",
+   "severity": 3,
+   "severity_source": "demo_seed",
+   "status": "submitted",
+   "priority_level": "critical",
+   "supporters": 4,
+   "lat": 19.06477290383527,
+   "lng": 72.87271258735754,
+   "address_text": "Industrial Estate Road",
+   "location_tags": [
+    "school"
+   ],
+   "summary": "Open manhole cover missing at the roadside.",
+   "has_image": false,
+   "is_demo": true,
+   "created_at": "2026-12-05T16:10:10.503253+00:00",
+   "updated_at": "2026-12-22T02:06:45.164638+00:00",
+   "resolved_at": null,
+   "sla_due_at": "2026-12-10T16:10:10.503253+00:00",
+   "sla_breached": true,
+   "department": "drainage",
+   "ai": {
+    "provenance": "demo_seed",
+    "model_name": "demo-seed",
+    "category_confidence": null
+   },
+   "my_role": null,
+   "priority_score": 69.56,
+   "priority_override": null,
+   "assigned_to": null,
+   "reporter_name": "Sneha More"
+  },
+  {
+   "public_id": "CL-2026-00041",
+   "category": "garbage_overflow",
+   "category_source": "demo_seed",
+   "severity": 3,
+   "severity_source": "demo_seed",
+   "status": "assigned",
+   "priority_level": "critical",
+   "supporters": 5,
+   "lat": 19.065489574455626,
+   "lng": 72.87233292685289,
+   "address_text": "Industrial Estate Road",
+   "location_tags": [
+    "crowded_area"
+   ],
+   "summary": "Uncollected garbage piled near the corner for several days.",
+   "has_image": false,
+   "is_demo": true,
+   "created_at": "2026-11-30T04:31:16.281851+00:00",
+   "updated_at": "2026-12-22T02:06:45.164636+00:00",
+   "resolved_at": null,
+   "sla_due_at": "2026-12-05T04:31:16.281851+00:00",
+   "sla_breached": true,
+   "department": "waste",
+   "ai": {
+    "provenance": "demo_seed",
+    "model_name": "demo-seed",
+    "category_confidence": null
+   },
+   "my_role": null,
+   "priority_score": 67.42,
+   "priority_override": null,
+   "assigned_to": {
+    "id": 2,
+    "name": "Sunita Kamble"
+   },
+   "reporter_name": "Farhan Khan"
+  },
+  {
+   "public_id": "CL-2026-00001",
+   "category": "pothole",
+   "category_source": "demo_seed",
+   "severity": 4,
+   "severity_source": "demo_seed",
+   "status": "in_progress",
+   "priority_level": "critical",
+   "supporters": 4,
+   "lat": 19.076,
+   "lng": 72.8777,
+   "address_text": "Market Road Junction",
+   "location_tags": [
+    "hospital"
+   ],
+   "summary": "Deep pothole with broken edges on the carriageway; two-wheelers swerve to avoid it.",
+   "has_image": false,
+   "is_demo": true,
+   "created_at": "2026-12-19T02:06:44.877343+00:00",
+   "updated_at": "2026-12-22T02:06:45.164595+00:00",
+   "resolved_at": null,
+   "sla_due_at": "2026-12-21T02:06:44.877343+00:00",
+   "sla_breached": true,
+   "department": "roads",
+   "ai": {
+    "provenance": "demo_seed",
+    "model_name": "demo-seed",
+    "category_confidence": null
+   },
+   "my_role": null,
+   "priority_score": 65.85,
+   "priority_override": null,
+   "assigned_to": {
+    "id": 1,
+    "name": "Rahul Deshmukh"
+   },
+   "reporter_name": "Farhan Khan"
+  },
+  {
+   "public_id": "CL-2026-00028",
+   "category": "sewage_overflow",
+   "category_source": "demo_seed",
+   "severity": 4,
+   "severity_source": "demo_seed",
+   "status": "acknowledged",
+   "priority_level": "high",
+   "supporters": 1,
+   "lat": 19.069167548533223,
+   "lng": 72.8851107273838,
+   "address_text": "Lakeview Colony",
+   "location_tags": [
+    "school"
+   ],
+   "summary": "Drain choked and overflowing near the shops.",
+   "has_image": false,
+   "is_demo": true,
+   "created_at": "2026-12-10T17:36:28.267844+00:00",
+   "updated_at": "2026-12-22T02:06:45.164631+00:00",
+   "resolved_at": null,
+   "sla_due_at": "2026-12-12T17:36:28.267844+00:00",
+   "sla_breached": true,
+   "department": "drainage",
+   "ai": {
+    "provenance": "demo_seed",
+    "model_name": "demo-seed",
+    "category_confidence": null
+   },
+   "my_role": null,
+   "priority_score": 64.22,
+   "priority_override": null,
+   "assigned_to": null,
+   "reporter_name": "Farhan Khan"
+  }
+ ],
+ "total": 26,
+ "page": 1,
+ "page_size": 6
+}

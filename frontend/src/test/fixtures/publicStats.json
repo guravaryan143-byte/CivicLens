@@ -1,0 +1,38 @@
+{
+ "open": 26,
+ "resolved": 21,
+ "resolved_last_30_days": 21,
+ "total": 47,
+ "by_category": [
+  {
+   "category": "pothole",
+   "count": 11
+  },
+  {
+   "category": "garbage_overflow",
+   "count": 10
+  },
+  {
+   "category": "streetlight_outage",
+   "count": 6
+  },
+  {
+   "category": "damaged_infrastructure",
+   "count": 6
+  },
+  {
+   "category": "water_leakage",
+   "count": 6
+  },
+  {
+   "category": "sewage_overflow",
+   "count": 5
+  },
+  {
+   "category": "waterlogging",
+   "count": 3
+  }
+ ],
+ "demo_records": 47,
+ "all_demo": true
+}

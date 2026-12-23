@@ -1,0 +1,18 @@
+{
+ "id": "bfce14cf1b314fe3a655bcd01cdf5f2c",
+ "expires_at": "2026-12-22T04:06:45.948307+00:00",
+ "has_image": false,
+ "analysis": null,
+ "duplicates": [],
+ "duplicate_check": "skipped_ai_off",
+ "ai": {
+  "provenance": "none",
+  "model_name": "",
+  "latency_ms": 0
+ },
+ "note": "Deep pothole with broken edges on the carriageway; two-wheelers swerve to avoid it.",
+ "lat": 19.096,
+ "lng": 72.8777,
+ "address_text": "Market Road Junction",
+ "location_tags": []
+}

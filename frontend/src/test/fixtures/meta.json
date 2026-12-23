@@ -1,0 +1,117 @@
+{
+ "app": "CivicLens",
+ "version": "1.0.0",
+ "environment": "test",
+ "ai": {
+  "mode": "mock",
+  "provider": "mock",
+  "model": "mock-keyword-rules-v1",
+  "live_ready": false,
+  "notice": "Mock mode: keyword rules, not a real AI. Photos are not inspected."
+ },
+ "categories": [
+  {
+   "code": "pothole",
+   "label": "Pothole / damaged road",
+   "department": "roads"
+  },
+  {
+   "code": "garbage_overflow",
+   "label": "Garbage overflow",
+   "department": "waste"
+  },
+  {
+   "code": "streetlight_outage",
+   "label": "Streetlight not working",
+   "department": "lighting"
+  },
+  {
+   "code": "waterlogging",
+   "label": "Waterlogging",
+   "department": "drainage"
+  },
+  {
+   "code": "water_leakage",
+   "label": "Water pipe leakage",
+   "department": "water"
+  },
+  {
+   "code": "sewage_overflow",
+   "label": "Sewage / drain overflow",
+   "department": "drainage"
+  },
+  {
+   "code": "damaged_infrastructure",
+   "label": "Damaged footpath or street furniture",
+   "department": "roads"
+  },
+  {
+   "code": "other",
+   "label": "Other civic issue",
+   "department": "general"
+  }
+ ],
+ "departments": [
+  {
+   "code": "roads",
+   "name": "Roads & Infrastructure"
+  },
+  {
+   "code": "waste",
+   "name": "Solid Waste Management"
+  },
+  {
+   "code": "lighting",
+   "name": "Street Lighting"
+  },
+  {
+   "code": "drainage",
+   "name": "Storm Water & Drainage"
+  },
+  {
+   "code": "water",
+   "name": "Water Supply"
+  },
+  {
+   "code": "general",
+   "name": "General Grievance Cell"
+  }
+ ],
+ "statuses": [
+  "submitted",
+  "acknowledged",
+  "assigned",
+  "in_progress",
+  "resolved",
+  "rejected",
+  "duplicate"
+ ],
+ "hazards": [
+  "traffic_accident_risk",
+  "pedestrian_injury_risk",
+  "health_hazard",
+  "electrical_hazard",
+  "flooding_risk",
+  "environmental_damage",
+  "structural_failure",
+  "blocked_access"
+ ],
+ "location_tags": [
+  "hospital",
+  "school",
+  "main_road",
+  "crowded_area",
+  "residential"
+ ],
+ "languages": [
+  "en",
+  "hi",
+  "mr"
+ ],
+ "limits": {
+  "max_upload_mb": 8,
+  "note_max_chars": 1000,
+  "duplicate_radius_m": 100
+ },
+ "demo_data_present": true
+}

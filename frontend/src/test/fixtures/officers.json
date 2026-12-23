@@ -1,0 +1,29 @@
+{
+ "items": [
+  {
+   "id": 3,
+   "name": "Imran Shaikh",
+   "department": "lighting"
+  },
+  {
+   "id": 4,
+   "name": "Priya Nair",
+   "department": "drainage"
+  },
+  {
+   "id": 1,
+   "name": "Rahul Deshmukh",
+   "department": "roads"
+  },
+  {
+   "id": 2,
+   "name": "Sunita Kamble",
+   "department": "waste"
+  },
+  {
+   "id": 5,
+   "name": "Vikram Joshi",
+   "department": "water"
+  }
+ ]
+}

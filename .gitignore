@@ -1,0 +1,48 @@
+# Secrets
+.env
+.env.*
+*.env.local
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Runtime data (never commit user uploads or the local database)
+backend/uploads/
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+backend/*.db-*
+backend/*.sqlite
+backend/*.sqlite3
+*.log
+logs/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+coverage/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

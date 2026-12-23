@@ -1,0 +1,82 @@
+{
+ "result": "created",
+ "report": {
+  "public_id": "CL-2026-00048",
+  "category": "garbage_overflow",
+  "category_source": "citizen",
+  "severity": 3,
+  "severity_source": "default",
+  "status": "submitted",
+  "priority_level": "low",
+  "supporters": 1,
+  "lat": 19.096,
+  "lng": 72.8777,
+  "address_text": "Market Road Junction",
+  "location_tags": [],
+  "summary": "Deep pothole with broken edges on the carriageway; two-wheelers swerve to avoid it.",
+  "has_image": false,
+  "is_demo": false,
+  "created_at": "2026-12-22T02:06:45.954518+00:00",
+  "updated_at": "2026-12-22T02:06:45.958803+00:00",
+  "resolved_at": null,
+  "sla_due_at": "2026-12-27T02:06:45.954518+00:00",
+  "sla_breached": false,
+  "department": "waste",
+  "ai": {
+   "provenance": "none",
+   "model_name": "",
+   "category_confidence": null
+  },
+  "my_role": "reporter",
+  "analysis": null,
+  "priority": {
+   "score": 20.0,
+   "level": "low",
+   "components": [
+    {
+     "key": "severity",
+     "points": 20.0,
+     "max": 40.0,
+     "detail": "AI/officer severity 3 of 5"
+    },
+    {
+     "key": "location",
+     "points": 0.0,
+     "max": 20.0,
+     "detail": "no sensitive location tagged"
+    },
+    {
+     "key": "community",
+     "points": 0.0,
+     "max": 20.0,
+     "detail": "0 other resident(s) affected"
+    },
+    {
+     "key": "age",
+     "points": 0.0,
+     "max": 20.0,
+     "detail": "open for 0.0 day(s)"
+    }
+   ],
+   "notes": [],
+   "override": null,
+   "rule_based": true
+  },
+  "timeline": [
+   {
+    "id": 288,
+    "type": "created",
+    "from_value": null,
+    "to_value": "submitted",
+    "note": null,
+    "visibility": "public",
+    "actor_role": "citizen",
+    "created_at": "2026-12-22T02:06:45.959224+00:00"
+   }
+  ],
+  "duplicate_of": null,
+  "note_original": "Deep pothole with broken edges on the carriageway; two-wheelers swerve to avoid it.",
+  "complaint_letter": null,
+  "can_support": false
+ }
+}

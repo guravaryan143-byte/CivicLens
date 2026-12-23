@@ -1,0 +1,13 @@
+{
+ "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2IiwiaWF0IjoxNzk3OTA1MjA1LCJleHAiOjE3OTc5MzQwMDV9.IITSpXykuNA0WYXCQPfol0P7hVZUEhp7bmrvYpvglVo",
+ "token_type": "bearer",
+ "user": {
+  "id": 6,
+  "email": "citizen@civiclens.demo",
+  "full_name": "Demo Citizen",
+  "role": "citizen",
+  "preferred_language": "en",
+  "department": null,
+  "is_demo": true
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "id": "2efd53b986454edd9e23b2d98cb71fe4",
+ "expires_at": "2026-12-22T04:06:45.940449+00:00",
+ "has_image": true,
+ "analysis": {
+  "is_civic_issue": true,
+  "rejection_reason": "",
+  "evidence": "image_and_note",
+  "visual_description_en": "MOCK: photo not analysed in mock mode.",
+  "note_summary_en": "Deep pothole with broken edges on the carriageway; two-wheelers swerve to avoid it.",
+  "detected_language": "en",
+  "category": "pothole",
+  "category_confidence": 0.55,
+  "category_reasoning_en": "MOCK keyword rule matched pothole in the note — not an AI assessment.",
+  "category_reasoning_local": "",
+  "severity": 4,
+  "severity_reasoning_en": "MOCK: 1 high-risk keyword(s) found.",
+  "severity_reasoning_local": "",
+  "hazards": [
+   "traffic_accident_risk"
+  ],
+  "complaint_subject_en": "Complaint regarding pothole",
+  "complaint_body_en": "Respectfully, I wish to report a pothole issue near Market Road Junction. Deep pothole with broken edges on the carriageway; two-wheelers swerve to avoid it. I request the concerned department to inspect and resolve this at the earliest. (Template text generated in mock mode.)"
+ },
+ "duplicates": [
+  {
+   "public_id": "CL-2026-00001",
+   "similarity": 0.844,
+   "distance_m": 0.0,
+   "verdict": "likely_duplicate",
+   "report": {
+    "public_id": "CL-2026-00001",
+    "category": "pothole",
+    "category_source": "demo_seed",
+    "severity": 4,
+    "severity_source": "demo_seed",
+    "status": "in_progress",
+    "priority_level": "critical",
+    "supporters": 4,
+    "lat": 19.076,
+    "lng": 72.8777,
+    "address_text": "Market Road Junction",
+    "location_tags": [
+     "hospital"
+    ],
+    "summary": "Deep pothole with broken edges on the carriageway; two-wheelers swerve to avoid it.",
+    "has_image": false,
+    "is_demo": true,
+    "created_at": "2026-12-19T02:06:44.877343+00:00",
+    "updated_at": "2026-12-22T02:06:45.164595+00:00",
+    "resolved_at": null,
+    "sla_due_at": "2026-12-21T02:06:44.877343+00:00",
+    "sla_breached": true,
+    "department": "roads",
+    "ai": {
+     "provenance": "demo_seed",
+     "model_name": "demo-seed",
+     "category_confidence": null
+    },
+    "my_role": null
+   }
+  }
+ ],
+ "duplicate_check": "done",
+ "ai": {
+  "provenance": "mock_ai",
+  "model_name": "mock-keyword-rules-v1",
+  "latency_ms": 1
+ },
+ "note": "Deep pothole with broken edges on the carriageway; two-wheelers swerve to avoid it.",
+ "lat": 19.076,
+ "lng": 72.8777,
+ "address_text": "Market Road Junction",
+ "location_tags": []
+}

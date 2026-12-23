@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ── Design tokens ─────────────────────────────────────────────────────────────
+   Municipal-signage palette: enamel blue, survey-paper grey, road-works marigold.
+   AI = indigo, rule-based = teal, so the two kinds of judgement never look alike. */
+:root {
+  --paper: #f3f6f5;  --surface: #ffffff; --surface-2: #eaf0ee;
+  --ink: #14202b;    --ink-soft: #465461; --line: #d3dcd9;
+  --enamel: #1550a0; --enamel-soft: #e3ecf8; --on-enamel: #ffffff;
+  --ai: #4f3fc4;     --ai-soft: #edeafb;
+  --rule: #0e6a64;   --rule-soft: #def0ee;
+  --marigold: #f2b400; --danger: #b3261e; --danger-soft: #fbe9e7; --ok: #1b7a47; --ok-soft: #e0f2e8;
+  --sev-1: #7f98a6; --sev-2: #d9a400; --sev-3: #ee8420; --sev-4: #d23f1c; --sev-5: #86183a;
+}
+[data-theme="dark"] {
+  --paper: #0e1620;  --surface: #16212c; --surface-2: #1d2b38;
+  --ink: #e8eef2;    --ink-soft: #a7b5c1; --line: #2c3c4b;
+  --enamel: #7fb0f2; --enamel-soft: #1a2c44; --on-enamel: #0e1620;
+  --ai: #aea4ff;     --ai-soft: #252048;
+  --rule: #62d0c8;   --rule-soft: #12332f;
+  --marigold: #f2b400; --danger: #ff8a80; --danger-soft: #3b1c1a; --ok: #66d19a; --ok-soft: #143225;
+  --sev-1: #8ea6b3; --sev-2: #e8b800; --sev-3: #f59a3c; --sev-4: #f06a48; --sev-5: #ff7aa0;
+}
+
+@theme inline {
+  --color-paper: var(--paper);   --color-surface: var(--surface); --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);       --color-ink-soft: var(--ink-soft); --color-line: var(--line);
+  --color-enamel: var(--enamel); --color-enamel-soft: var(--enamel-soft); --color-on-enamel: var(--on-enamel);
+  --color-ai: var(--ai);         --color-ai-soft: var(--ai-soft);
+  --color-rule: var(--rule);     --color-rule-soft: var(--rule-soft);
+  --color-marigold: var(--marigold);
+  --color-danger: var(--danger); --color-danger-soft: var(--danger-soft);
+  --color-ok: var(--ok);         --color-ok-soft: var(--ok-soft);
+  --font-display: 'Source Serif 4 Variable', 'Noto Serif Devanagari', Georgia, serif;
+  --font-sans: 'Public Sans Variable', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-variant-numeric: tabular-nums;
+       -webkit-font-smoothing: antialiased; line-height: 1.55; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; line-height: 1.15; }
+:lang(hi) h1, :lang(hi) h2, :lang(hi) h3, :lang(mr) h1, :lang(mr) h2, :lang(mr) h3 { line-height: 1.3; letter-spacing: 0; }
+:lang(hi) body, :lang(mr) body { line-height: 1.7; }
+
+:focus-visible { outline: 2px solid var(--enamel); outline-offset: 2px; border-radius: 2px; }
+::selection { background: var(--enamel); color: var(--on-enamel); }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Enamel street-plate: how report IDs are shown */
+.plate { display: inline-block; background: var(--enamel); color: var(--on-enamel); border-radius: 2px; padding: 1px 7px;
+         font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em; box-shadow: inset 0 0 0 1.5px var(--enamel), inset 0 0 0 2.5px var(--on-enamel); }
+/* Road-works tape: marks everything that is NOT live AI (mock, demo, template) */
+.tape { background: repeating-linear-gradient(135deg, var(--marigold) 0 7px, #14202b 7px 14px); color: #14202b; }
+.tape-label { background: var(--marigold); color: #14202b; }
+
+/* Leaflet adjustments */
+.leaflet-container { font-family: var(--font-sans); background: var(--surface-2); border-radius: inherit; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--ink); }
+.leaflet-popup-content { margin: 12px 14px; }
+.civiclens-pin { width: 30px; height: 40px; }
+.leaflet-container a.popup-link { color: var(--enamel); font-weight: 600; }
+.leaflet-control-attribution { font-size: 10px; }
+
+@theme inline {
+  --color-sev-1: var(--sev-1); --color-sev-2: var(--sev-2); --color-sev-3: var(--sev-3);
+  --color-sev-4: var(--sev-4); --color-sev-5: var(--sev-5);
+}

@@ -1,0 +1,11 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0.30
+pydantic[email]>=2.7
+pydantic-settings>=2.3
+python-multipart>=0.0.9
+pillow>=10.3
+numpy>=1.26
+bcrypt>=4.1
+pyjwt>=2.8
+google-genai>=1.0

@@ -1,0 +1,82 @@
+{
+ "id": 1,
+ "period_days": 30,
+ "language": "en",
+ "provenance": "template",
+ "model_name": "template-v1",
+ "content": "**Template summary (mock mode — not AI-generated).** 26 reports are open and 21 resolved out of 47 in the system.\n\n**What stands out**\n- 5 open report(s) are at critical priority.\n- 20 open report(s) are past their SLA deadline.\n- Most frequent category in the period: pothole (11).\n\n**Needs attention**\n- Market Road Junction: 6 open report(s), mostly pothole.\n- Lakeview Colony: 5 open report(s), mostly water leakage.\n- Industrial Estate Road: 5 open report(s), mostly sewage overflow.",
+ "stats": {
+  "period_days": 30,
+  "totals": {
+   "total": 47,
+   "open": 26,
+   "resolved": 21,
+   "rejected": 0,
+   "created_in_period": 47,
+   "resolved_in_period": 21,
+   "unassigned_open": 12
+  },
+  "by_category": [
+   {
+    "category": "pothole",
+    "count": 11
+   },
+   {
+    "category": "garbage_overflow",
+    "count": 10
+   },
+   {
+    "category": "streetlight_outage",
+    "count": 6
+   },
+   {
+    "category": "damaged_infrastructure",
+    "count": 6
+   },
+   {
+    "category": "water_leakage",
+    "count": 6
+   }
+  ],
+  "sla": {
+   "breached_open": 20,
+   "avg_resolution_hours": 149.0,
+   "met_pct": 48
+  },
+  "critical_open": 5,
+  "hotspots": [
+   {
+    "label": "Market Road Junction",
+    "count": 6,
+    "dominant_category": "pothole",
+    "avg_priority": 53.4
+   },
+   {
+    "label": "Lakeview Colony",
+    "count": 5,
+    "dominant_category": "water_leakage",
+    "avg_priority": 52.3
+   },
+   {
+    "label": "Industrial Estate Road",
+    "count": 5,
+    "dominant_category": "sewage_overflow",
+    "avg_priority": 51.4
+   },
+   {
+    "label": "Station Approach",
+    "count": 3,
+    "dominant_category": "damaged_infrastructure",
+    "avg_priority": 48.5
+   },
+   {
+    "label": "School Lane",
+    "count": 4,
+    "dominant_category": "pothole",
+    "avg_priority": 36.0
+   }
+  ],
+  "includes_demo_records": true
+ },
+ "created_at": "2026-12-22T02:06:45.914541+00:00"
+}

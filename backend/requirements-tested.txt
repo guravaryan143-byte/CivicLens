@@ -1,0 +1,14 @@
+# Exact versions the test suite was run with (Python 3.12.3). Use only if the ranges in requirements.txt give you trouble:
+#   pip install -r requirements-tested.txt
+bcrypt==5.1.0
+email-validator==2.4.0
+fastapi==0.168.3
+google-genai==3.12.0
+numpy==2.5.5
+pillow==13.0.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+PyJWT==2.15.1
+python-multipart==0.0.37
+SQLAlchemy==2.1.10
+uvicorn==0.58.0

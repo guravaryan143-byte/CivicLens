@@ -1,0 +1,185 @@
+{
+ "public_id": "CL-2026-00021",
+ "category": "sewage_overflow",
+ "category_source": "demo_seed",
+ "severity": 3,
+ "severity_source": "demo_seed",
+ "status": "assigned",
+ "priority_level": "high",
+ "supporters": 5,
+ "lat": 19.067855862356854,
+ "lng": 72.88350971849134,
+ "address_text": "Lakeview Colony",
+ "location_tags": [
+  "hospital"
+ ],
+ "summary": "Sewer line overflowing onto the road; strong smell.",
+ "has_image": false,
+ "is_demo": true,
+ "created_at": "2026-12-19T04:30:27.334990+00:00",
+ "updated_at": "2026-12-22T02:06:45.164607+00:00",
+ "resolved_at": null,
+ "sla_due_at": "2026-12-24T04:30:27.334990+00:00",
+ "sla_breached": false,
+ "department": "drainage",
+ "ai": {
+  "provenance": "demo_seed",
+  "model_name": "demo-seed",
+  "category_confidence": null
+ },
+ "my_role": null,
+ "priority_score": 57.57,
+ "priority_override": null,
+ "assigned_to": {
+  "id": 4,
+  "name": "Priya Nair"
+ },
+ "reporter_name": "Rohit Kulkarni",
+ "analysis": {
+  "provenance": "demo_seed",
+  "model_name": "demo-seed",
+  "latency_ms": 0,
+  "created_at": "2026-12-22T02:06:45.026732+00:00",
+  "is_civic_issue": true,
+  "rejection_reason": "",
+  "evidence": "note_only",
+  "ai_category": "sewage_overflow",
+  "category_confidence": null,
+  "category_reasoning_en": "Sample text: foul liquid or an open manhole matches sewage overflow.",
+  "category_reasoning_local": "",
+  "ai_severity": 3,
+  "severity_reasoning_en": "Sample text: moderate disruption with a small risk of injury or nuisance.",
+  "severity_reasoning_local": "",
+  "hazards": [
+   "health_hazard"
+  ],
+  "visual_description_en": "",
+  "note_summary_en": "Sewer line overflowing onto the road; strong smell.",
+  "detected_language": "en",
+  "category_overridden": false,
+  "severity_overridden": false
+ },
+ "priority": {
+  "score": 57.6,
+  "level": "high",
+  "components": [
+   {
+    "key": "severity",
+    "points": 20.0,
+    "max": 40.0,
+    "detail": "AI/officer severity 3 of 5"
+   },
+   {
+    "key": "location",
+    "points": 20.0,
+    "max": 20.0,
+    "detail": "near hospital"
+   },
+   {
+    "key": "community",
+    "points": 13.4,
+    "max": 20.0,
+    "detail": "4 other resident(s) affected"
+   },
+   {
+    "key": "age",
+    "points": 4.1,
+    "max": 20.0,
+    "detail": "open for 2.9 day(s)"
+   }
+  ],
+  "notes": [],
+  "override": null,
+  "rule_based": true
+ },
+ "timeline": [
+  {
+   "id": 127,
+   "type": "created",
+   "from_value": null,
+   "to_value": "submitted",
+   "note": null,
+   "visibility": "public",
+   "actor_role": "citizen",
+   "created_at": "2026-12-19T04:30:27.334990+00:00",
+   "actor_name": "Rohit Kulkarni"
+  },
+  {
+   "id": 128,
+   "type": "status_changed",
+   "from_value": "submitted",
+   "to_value": "acknowledged",
+   "note": null,
+   "visibility": "public",
+   "actor_role": "officer",
+   "created_at": "2026-12-19T08:32:37.926091+00:00",
+   "actor_name": "Priya Nair"
+  },
+  {
+   "id": 129,
+   "type": "assigned",
+   "from_value": null,
+   "to_value": "Priya Nair",
+   "note": null,
+   "visibility": "public",
+   "actor_role": "officer",
+   "created_at": "2026-12-19T09:32:37.926091+00:00",
+   "actor_name": "Priya Nair"
+  },
+  {
+   "id": 130,
+   "type": "status_changed",
+   "from_value": "acknowledged",
+   "to_value": "assigned",
+   "note": null,
+   "visibility": "public",
+   "actor_role": "officer",
+   "created_at": "2026-12-19T09:32:37.926091+00:00",
+   "actor_name": "Priya Nair"
+  },
+  {
+   "id": 131,
+   "type": "supporter_added",
+   "from_value": null,
+   "to_value": null,
+   "note": null,
+   "visibility": "public",
+   "actor_role": "citizen",
+   "created_at": "2026-12-19T12:30:27.334990+00:00"
+  },
+  {
+   "id": 132,
+   "type": "supporter_added",
+   "from_value": null,
+   "to_value": null,
+   "note": null,
+   "visibility": "public",
+   "actor_role": "citizen",
+   "created_at": "2026-12-19T12:30:27.334990+00:00"
+  },
+  {
+   "id": 133,
+   "type": "supporter_added",
+   "from_value": null,
+   "to_value": null,
+   "note": null,
+   "visibility": "public",
+   "actor_role": "citizen",
+   "created_at": "2026-12-19T12:30:27.334990+00:00"
+  },
+  {
+   "id": 134,
+   "type": "supporter_added",
+   "from_value": null,
+   "to_value": null,
+   "note": null,
+   "visibility": "public",
+   "actor_role": "citizen",
+   "created_at": "2026-12-19T12:30:27.334990+00:00"
+  }
+ ],
+ "duplicate_of": null,
+ "note_original": "Sewer line overflowing onto the road; strong smell.",
+ "complaint_letter": null,
+ "can_support": false
+}

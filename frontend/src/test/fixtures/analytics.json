@@ -1,0 +1,370 @@
+{
+ "period_days": 30,
+ "totals": {
+  "total": 47,
+  "open": 26,
+  "resolved": 21,
+  "rejected": 0,
+  "created_in_period": 47,
+  "resolved_in_period": 21,
+  "unassigned_open": 12
+ },
+ "by_status": [
+  {
+   "status": "resolved",
+   "count": 21
+  },
+  {
+   "status": "in_progress",
+   "count": 7
+  },
+  {
+   "status": "assigned",
+   "count": 7
+  },
+  {
+   "status": "submitted",
+   "count": 6
+  },
+  {
+   "status": "acknowledged",
+   "count": 6
+  }
+ ],
+ "by_category": [
+  {
+   "category": "pothole",
+   "count": 11
+  },
+  {
+   "category": "garbage_overflow",
+   "count": 10
+  },
+  {
+   "category": "streetlight_outage",
+   "count": 6
+  },
+  {
+   "category": "damaged_infrastructure",
+   "count": 6
+  },
+  {
+   "category": "water_leakage",
+   "count": 6
+  },
+  {
+   "category": "sewage_overflow",
+   "count": 5
+  },
+  {
+   "category": "waterlogging",
+   "count": 3
+  }
+ ],
+ "by_severity_open": [
+  {
+   "severity": 1,
+   "count": 1
+  },
+  {
+   "severity": 2,
+   "count": 7
+  },
+  {
+   "severity": 3,
+   "count": 10
+  },
+  {
+   "severity": 4,
+   "count": 6
+  },
+  {
+   "severity": 5,
+   "count": 2
+  }
+ ],
+ "sla": {
+  "breached_open": 20,
+  "avg_resolution_hours": 149.0,
+  "met_pct": 48
+ },
+ "critical_open": 5,
+ "trend": [
+  {
+   "date": "2026-11-23",
+   "created": 0,
+   "resolved": 0
+  },
+  {
+   "date": "2026-11-24",
+   "created": 3,
+   "resolved": 0
+  },
+  {
+   "date": "2026-11-25",
+   "created": 1,
+   "resolved": 0
+  },
+  {
+   "date": "2026-11-26",
+   "created": 1,
+   "resolved": 1
+  },
+  {
+   "date": "2026-11-27",
+   "created": 1,
+   "resolved": 1
+  },
+  {
+   "date": "2026-11-28",
+   "created": 2,
+   "resolved": 0
+  },
+  {
+   "date": "2026-11-29",
+   "created": 1,
+   "resolved": 0
+  },
+  {
+   "date": "2026-11-30",
+   "created": 4,
+   "resolved": 1
+  },
+  {
+   "date": "2026-12-01",
+   "created": 0,
+   "resolved": 0
+  },
+  {
+   "date": "2026-12-02",
+   "created": 0,
+   "resolved": 0
+  },
+  {
+   "date": "2026-12-03",
+   "created": 3,
+   "resolved": 0
+  },
+  {
+   "date": "2026-12-04",
+   "created": 1,
+   "resolved": 1
+  },
+  {
+   "date": "2026-12-05",
+   "created": 2,
+   "resolved": 0
+  },
+  {
+   "date": "2026-12-06",
+   "created": 4,
+   "resolved": 1
+  },
+  {
+   "date": "2026-12-07",
+   "created": 4,
+   "resolved": 1
+  },
+  {
+   "date": "2026-12-08",
+   "created": 3,
+   "resolved": 1
+  },
+  {
+   "date": "2026-12-09",
+   "created": 1,
+   "resolved": 2
+  },
+  {
+   "date": "2026-12-10",
+   "created": 3,
+   "resolved": 1
+  },
+  {
+   "date": "2026-12-11",
+   "created": 0,
+   "resolved": 1
+  },
+  {
+   "date": "2026-12-12",
+   "created": 3,
+   "resolved": 0
+  },
+  {
+   "date": "2026-12-13",
+   "created": 1,
+   "resolved": 2
+  },
+  {
+   "date": "2026-12-14",
+   "created": 1,
+   "resolved": 2
+  },
+  {
+   "date": "2026-12-15",
+   "created": 1,
+   "resolved": 2
+  },
+  {
+   "date": "2026-12-16",
+   "created": 0,
+   "resolved": 0
+  },
+  {
+   "date": "2026-12-17",
+   "created": 2,
+   "resolved": 0
+  },
+  {
+   "date": "2026-12-18",
+   "created": 2,
+   "resolved": 1
+  },
+  {
+   "date": "2026-12-19",
+   "created": 2,
+   "resolved": 0
+  },
+  {
+   "date": "2026-12-20",
+   "created": 0,
+   "resolved": 1
+  },
+  {
+   "date": "2026-12-21",
+   "created": 1,
+   "resolved": 2
+  },
+  {
+   "date": "2026-12-22",
+   "created": 0,
+   "resolved": 0
+  }
+ ],
+ "hotspots": [
+  {
+   "id": "3815:14575",
+   "center_lat": 19.07607,
+   "center_lng": 72.87751,
+   "count": 6,
+   "avg_priority": 53.4,
+   "max_severity": 5,
+   "dominant_category": "pothole",
+   "categories": {
+    "pothole": 3,
+    "garbage_overflow": 2,
+    "waterlogging": 1
+   },
+   "label": "Market Road Junction",
+   "report_ids": [
+    "CL-2026-00004",
+    "CL-2026-00001",
+    "CL-2026-00005",
+    "CL-2026-00003",
+    "CL-2026-00006"
+   ]
+  },
+  {
+   "id": "3813:14576",
+   "center_lat": 19.06874,
+   "center_lng": 72.88412,
+   "count": 5,
+   "avg_priority": 52.3,
+   "max_severity": 5,
+   "dominant_category": "water_leakage",
+   "categories": {
+    "sewage_overflow": 1,
+    "water_leakage": 4
+   },
+   "label": "Lakeview Colony",
+   "report_ids": [
+    "CL-2026-00022",
+    "CL-2026-00021",
+    "CL-2026-00025",
+    "CL-2026-00029",
+    "CL-2026-00023"
+   ]
+  },
+  {
+   "id": "3812:14574",
+   "center_lat": 19.0647,
+   "center_lng": 72.87195,
+   "count": 5,
+   "avg_priority": 51.4,
+   "max_severity": 3,
+   "dominant_category": "sewage_overflow",
+   "categories": {
+    "garbage_overflow": 1,
+    "sewage_overflow": 2,
+    "pothole": 2
+   },
+   "label": "Industrial Estate Road",
+   "report_ids": [
+    "CL-2026-00045",
+    "CL-2026-00042",
+    "CL-2026-00046",
+    "CL-2026-00047",
+    "CL-2026-00040"
+   ]
+  },
+  {
+   "id": "3816:14576",
+   "center_lat": 19.08381,
+   "center_lng": 72.88156,
+   "count": 3,
+   "avg_priority": 48.5,
+   "max_severity": 4,
+   "dominant_category": "damaged_infrastructure",
+   "categories": {
+    "garbage_overflow": 1,
+    "damaged_infrastructure": 2
+   },
+   "label": "Station Approach",
+   "report_ids": [
+    "CL-2026-00020",
+    "CL-2026-00014",
+    "CL-2026-00016"
+   ]
+  },
+  {
+   "id": "3815:14573",
+   "center_lat": 19.07871,
+   "center_lng": 72.86893,
+   "count": 4,
+   "avg_priority": 36.0,
+   "max_severity": 4,
+   "dominant_category": "pothole",
+   "categories": {
+    "pothole": 2,
+    "waterlogging": 1,
+    "streetlight_outage": 1
+   },
+   "label": "School Lane",
+   "report_ids": [
+    "CL-2026-00035",
+    "CL-2026-00037",
+    "CL-2026-00032",
+    "CL-2026-00033"
+   ]
+  },
+  {
+   "id": "3813:14574",
+   "center_lat": 19.06573,
+   "center_lng": 72.87252,
+   "count": 2,
+   "avg_priority": 65.1,
+   "max_severity": 4,
+   "dominant_category": "garbage_overflow",
+   "categories": {
+    "garbage_overflow": 2
+   },
+   "label": "Industrial Estate Road",
+   "report_ids": [
+    "CL-2026-00041",
+    "CL-2026-00044"
+   ]
+  }
+ ],
+ "demo_records": 47,
+ "generated_at": "2026-12-22T02:06:45.901173+00:00"
+}
