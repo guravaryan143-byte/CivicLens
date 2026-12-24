@@ -37,7 +37,11 @@ class GeminiProvider(AIProvider):
         if client is None:
             client = genai.Client(
                 api_key=settings.gemini_api_key.get_secret_value(),
-                http_options=types.HttpOptions(timeout=settings.ai_timeout_seconds * 1000),
+                # Keep retries in _with_retries so the total number of requests is bounded.
+                http_options=types.HttpOptions(
+                    timeout=settings.ai_timeout_seconds * 1000,
+                    retry_options=types.HttpRetryOptions(attempts=1),
+                ),
             )
         self._client = client
 
@@ -89,6 +93,11 @@ class GeminiProvider(AIProvider):
                                        retryable=True)
             if code == 400:
                 return AIProviderError("bad_request", f"Gemini rejected the request: {msg[:200]}")
+            if code == 504:
+                return AIProviderError(
+                    "timeout", "Gemini exceeded its server deadline. Try a supported model or shorter prompt.",
+                    retryable=True,
+                )
             if code >= 500:
                 return AIProviderError("upstream_error", "The AI service had a temporary problem.", retryable=True)
         if isinstance(exc, (httpx.TimeoutException, TimeoutError)):
@@ -108,7 +117,8 @@ class GeminiProvider(AIProvider):
                 log.warning("Gemini call failed (attempt %s/%s): %s", attempt, attempts, last.code)
                 if last.code not in _RETRYABLE or attempt == attempts:
                     raise last from exc
-                self._sleep(1.5 * attempt)
+                # Three total attempts at most; wait 1s, then 2s (capped at 4s).
+                self._sleep(min(1.0 * (2 ** (attempt - 1)), 4.0))
         raise last or AIProviderError("ai_error", "Unknown AI failure.")  # pragma: no cover
 
     def _generate(self, contents: list[Any], config: types.GenerateContentConfig) -> tuple[Any, str]:

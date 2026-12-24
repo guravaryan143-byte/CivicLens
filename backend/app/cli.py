@@ -79,7 +79,7 @@ def cmd_check_ai(settings: Settings, args) -> int:
     try:
         ai = build_provider(settings)
     except AIConfigError as exc:
-        print(f"✗ {exc}")
+        print(f"[FAIL] {exc}")
         return 1
     d = ai.describe()
     print(f"AI mode: {d['mode']} | provider: {d['provider']} | model setting: {d['model']}")
@@ -99,7 +99,7 @@ def cmd_check_ai(settings: Settings, args) -> int:
         res = ai.analyze_report(image_bytes=image, output_language=args.language,
                                 note=args.note, location_hint="Test location")
         a = res.data
-        print(f"✓ Vision/NLP  model={res.model_name}  {res.latency_ms} ms  provenance={res.provenance}")
+        print(f"[OK] Vision/NLP  model={res.model_name}  {res.latency_ms} ms  provenance={res.provenance}")
         print(f"   civic issue: {a.is_civic_issue} | category: {a.category.value} ({a.category_confidence:.2f}) | severity: {a.severity}")
         print(f"   reasoning (en): {a.category_reasoning_en}")
         if a.category_reasoning_local:
@@ -107,13 +107,13 @@ def cmd_check_ai(settings: Settings, args) -> int:
         print(f"   note summary: {a.note_summary_en}")
     except AIProviderError as err:
         ok = False
-        print(f"✗ Vision/NLP failed [{err.code}]: {err.message}")
+        print(f"[FAIL] Vision/NLP failed [{err.code}]: {err.message}")
     try:
         emb = ai.embed_text(args.note)
-        print(f"✓ Embeddings  model={emb.model_name}  dimensions={len(emb.vector)}")
+        print(f"[OK] Embeddings  model={emb.model_name}  dimensions={len(emb.vector)}")
     except AIProviderError as err:
         ok = False
-        print(f"✗ Embeddings failed [{err.code}]: {err.message}")
+        print(f"[FAIL] Embeddings failed [{err.code}]: {err.message}")
     return 0 if ok else 1
 
 
